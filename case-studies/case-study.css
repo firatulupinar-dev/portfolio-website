@@ -211,3 +211,12 @@ html.ib-lb-open{overflow:hidden;}
 .ib-top:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
 .ib-badge[data-b="Concept"]{background:#E8EEF7;color:#2D4C7C;}
 .ib-jumps{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent);padding-right:24px;}
+/* website & blog sample list: one-line titles, a short type label, photo thumbnails, more air */
+.ib--page .ib-list{gap:6px;}
+.ib--page .ib-item{padding:10px 12px;gap:14px;}
+.ib--page .ib-th{width:46px;height:46px;border-radius:10px;}
+.ib--page .ib-th img[src*="newell-thumb"]{object-position:center;}
+.ib--page .ib-tx{gap:3px;}
+.ib--page .ib-tx b{font-size:.9375rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ib--page .ib-tx span{font-size:.6875rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);}
+.ib--page .ib-grp{margin-bottom:8px;}
