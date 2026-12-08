@@ -727,6 +727,7 @@ footer{
 .jr-ico svg{width:27px;height:27px;}
 .jr-step.on .jr-ico{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:rotate(-6deg) scale(1.08);box-shadow:0 10px 22px -10px rgba(245,185,35,.9),0 0 0 6px rgba(245,185,35,.16);}
 .jr-time{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.05em;color:rgba(30,58,50,.6);text-transform:uppercase;}
+.jr-time:empty{display:none;}
 .jr-step h3{font-family:var(--font-sans);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:700;letter-spacing:-.02em;color:var(--ink);margin:6px 0 10px;}
 .jr-copy{font-size:1.05rem;line-height:1.6;color:rgba(30,58,50,.8);margin:0 0 10px;max-width:440px;}
 .jr-tag{display:inline-flex;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--accent-soft);border-radius:999px;padding:6px 12px;}
@@ -738,7 +739,6 @@ footer{
 .jr-step.on .jr-hrow .jr-tag{background:var(--ink);color:var(--paper);}
 .jr-step.on .jr-hrow .jr-tag::before{background:var(--accent);}.jr-work{margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(30,58,50,.22);font-size:14.5px;line-height:1.55;color:rgba(30,58,50,.75);max-width:440px;}
 .jr-work b{display:block;margin-bottom:4px;font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#B07D0A;}
-.jr-work b em{font-style:normal;margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--ink);letter-spacing:.08em;}
 .jr-subs{display:block;margin-top:10px;font-size:13px;color:rgba(30,58,50,.6);}
 .jr-stage{position:sticky;top:140px;height:330px;border-radius:18px;background:var(--paper-alt);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(21,42,36,.45);display:flex;flex-direction:column;overflow:hidden;}
 .journey:not(.jr-ready) .jr-stage{display:none;}
@@ -775,6 +775,19 @@ footer{
 .bm-img{border-radius:8px;height:62px;overflow:hidden;}
 .bm .bm-img svg{width:100%;height:100%;stroke:none;}
 .bm-react{margin-top:7px;color:#6b7a74;font-size:10px;}
+.bm-vid{position:relative;border-radius:8px;height:110px;overflow:hidden;border:1.5px solid #F5B923;box-shadow:0 0 0 3px rgba(245,185,35,.18);}
+.bm .bm-vid svg{width:100%;height:100%;stroke:none;}
+.bm-vid span{position:absolute;right:6px;bottom:6px;background:rgba(21,42,36,.85);color:#fff;font-size:9.5px;font-weight:700;border-radius:4px;padding:1px 5px;}
+.bm-vt{display:block;margin-top:8px;font-size:12.5px;line-height:1.3;}
+.bm-vs{display:block;color:#7d8a84;font-size:10px;margin-top:2px;}
+.bm-rh{display:flex;flex-direction:column;gap:3px;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid #eee5d3;}
+.bm-rh span{color:#E0A51B;font-size:11px;letter-spacing:.04em;}
+.bm-rh em{font-style:normal;font-weight:700;color:#1E3A32;font-size:13px;letter-spacing:0;}
+.bm-rh small,.bm-rv small{color:#7d8a84;font-size:9.5px;letter-spacing:0;}
+.bm-rv{border:1px solid #eee5d3;border-radius:8px;padding:7px 9px;margin-top:6px;}
+.bm-rh + .bm-rv{border:1.5px solid #F5B923;box-shadow:0 0 0 3px rgba(245,185,35,.18);}
+.bm-rv small{color:#E0A51B;}
+.bm-rv p{margin:3px 0 0;font-size:11px;line-height:1.4;color:#33433d;}
 .bm-spon{font-size:9.5px;color:#7d8a84;margin-bottom:6px;}
 .bm-adh{display:block;font-size:14px;line-height:1.2;margin-bottom:4px;}
 .bm-ad p{margin:0 0 8px;color:#55655f;}
@@ -1196,12 +1209,12 @@ header.on-dark .nav-cta:hover{background:var(--paper);border-color:var(--paper);
 
     <div class="jr">
       <ol class="jr-steps">
-        <li class="jr-step on"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>Google Search</h3><span class="jr-tag">SEO</span></div><p class="jr-copy">Two people quit the palletizing station this month. Before she pitches automation, she needs a realistic number. She searches &ldquo;robotic palletizer cost&rdquo;.</p><p class="jr-work"><b>The work behind it <em>Awareness</em></b><span>A pricing guide with honest ranges and what drives them. It answers the first question every buyer asks.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>ChatGPT</h3><span class="jr-tag">AI search (GEO)</span></div><p class="jr-copy">The budget looks possible. Now she needs a system that fits her plant. She asks ChatGPT which palletizers handle 12 case sizes on two lines. Yours is one of three.</p><p class="jr-work"><b>The work behind it <em>Consideration</em></b><span>Specs stated plainly on your site and distributor listings. AI tools recommend what they can verify.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>LinkedIn</h3><span class="jr-tag">Social media</span></div><p class="jr-copy">Her operations director sends her your LinkedIn post: a coffee co-packer automated the same station. Now it&rsquo;s a team project.</p><p class="jr-work"><b>The work behind it <em>Consideration</em></b><span>A customer story in the customer&rsquo;s words, promoted to operations leaders. It reaches her director too.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 2</span><div class="jr-hrow"><h3>Retargeting ad</h3><span class="jr-tag">Paid media</span></div><p class="jr-copy">Her director asks about payback. Your ad asks the same question. She runs the ROI calculator and gets a number for finance.</p><p class="jr-work"><b>The work behind it <em>Evaluation</em></b><span>Retargeting pricing guide readers with one ad that opens the calculator, not the homepage.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 2</span><div class="jr-hrow"><h3>Website</h3><span class="jr-tag">Copywriting</span></div><p class="jr-copy">Finance will want proof. Under her result is the co-packer case study. She fills in a short form to download it.</p><p class="jr-work"><b>The work behind it <em>Conversion</em></b><span>The case study behind a short form. Her research becomes a lead for sales.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 3</span><div class="jr-hrow"><h3>Email</h3><span class="jr-tag">Email &amp; CRM</span></div><p class="jr-copy">Her safety lead asks about guarding. Her operators ask about training. Your emails answer both. She books a call with sales.</p><p class="jr-work"><b>The work behind it <em>Decision</em></b><span>Emails triggered by the download, one per question. Sales knows what she has read.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step on"><span class="jr-ico" aria-hidden="true"></span><div class="jr-hrow"><h3>Google Search</h3><span class="jr-tag">SEO</span></div><p class="jr-copy">Two operators quit the palletizing line this month, and overtime is covering the gap. Before she raises automation, she needs a realistic budget. She searches &ldquo;robotic palletizer cost&rdquo;.</p><p class="jr-work"><b>The work behind it</b><span>A pricing page with real ranges and what moves them: guarding, conveyors, integration. It ranks for her search, and she leaves with a budget in mind.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><div class="jr-hrow"><h3>YouTube</h3><span class="jr-tag">Video</span></div><p class="jr-copy">Price is only half of it. She wants to see one handle cases like hers, so she searches YouTube and watches your cell stack mixed cases at full speed.</p><p class="jr-work"><b>The work behind it</b><span>Unedited demo videos filmed at customer plants, titled the way engineers search. Proof a brochure can&rsquo;t give.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><div class="jr-hrow"><h3>ChatGPT</h3><span class="jr-tag">AI search (GEO)</span></div><p class="jr-copy">To build a shortlist, she asks ChatGPT which palletizers handle 12 case sizes across two lines. Yours is one of three it names.</p><p class="jr-work"><b>The work behind it</b><span>Case weights, speeds and footprint stated the same way on your site, distributor listings and directories. AI tools recommend what they can verify.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><div class="jr-hrow"><h3>LinkedIn</h3><span class="jr-tag">Social media</span></div><p class="jr-copy">Her operations director sends her your post about a coffee co-packer that automated the same station. It&rsquo;s no longer just her idea.</p><p class="jr-work"><b>The work behind it</b><span>A customer story told by their plant manager, promoted to operations leaders in food and beverage. Buy-in starts before sales is involved.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><div class="jr-hrow"><h3>Retargeting ad</h3><span class="jr-tag">Paid media</span></div><p class="jr-copy">Her director&rsquo;s first question is payback. Your ad on an industry news site opens an ROI calculator, and her shifts and wages give her a range for finance.</p><p class="jr-work"><b>The work behind it</b><span>Ads shown only to pricing page visitors, linked straight to the calculator. A tool she can use beats another brochure.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><div class="jr-hrow"><h3>Email</h3><span class="jr-tag">Email &amp; CRM</span></div><p class="jr-copy">She downloads the co-packer case study for her team. Her safety lead asks about guarding, her operators about training. Two emails answer both, and she books a call.</p><p class="jr-work"><b>The work behind it</b><span>Follow-up emails written for each person on the buying committee. Sales starts the call knowing what she has read and who else is involved.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
       </ol>
       <div aria-hidden="true">
         <div class="jr-stage"><div class="jr-bar"><b></b><b></b><b></b><span class="jr-url">google.com/search</span></div><div class="jr-screen"></div></div>
