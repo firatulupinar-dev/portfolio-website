@@ -504,6 +504,13 @@ header nav a:hover,header nav a.active{opacity:1;}
   transform:translateY(0);
 }
 .back-to-top:hover{background:var(--accent);color:var(--accent-ink);}
+/* scroll progress ring around the button */
+.btt-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;overflow:visible;}
+.btt-ring circle{fill:none;stroke-width:3;}
+.btt-track{stroke:rgba(251,243,221,.16);}
+.btt-prog{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .12s linear,stroke .2s ease;}
+.back-to-top:hover .btt-prog{stroke:var(--ink);}
+.back-to-top:hover .btt-track{stroke:rgba(30,58,50,.18);}
 .back-to-top:focus-visible{
   outline:2px solid var(--accent);
   outline-offset:3px;
@@ -678,7 +685,6 @@ footer{
 .jr-head{max-width:800px;margin:0 0 36px;}
 .journey .jr-label{display:flex;align-items:center;gap:14px;font-family:var(--font-mono);font-size:13px;line-height:1.4;font-weight:600;letter-spacing:.06em;color:var(--ink);margin:0 0 26px;}
 .jr-label i{opacity:.45;font-style:normal;}
-.jr-label::after{content:'';order:3;flex:1;height:1px;background:linear-gradient(90deg,rgba(30,58,50,.28),rgba(30,58,50,0));}
 .jr-title{font-family:var(--font-sans);font-weight:700;font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.03em;line-height:1.08;color:var(--ink);margin:0 0 16px;}
 .jr-head p{color:rgba(30,58,50,.72);font-size:1.05rem;margin:0;}
 .jr-head p+p{margin-top:14px;}
@@ -732,6 +738,7 @@ footer{
 .jr-step.on .jr-hrow .jr-tag{background:var(--ink);color:var(--paper);}
 .jr-step.on .jr-hrow .jr-tag::before{background:var(--accent);}.jr-work{margin:14px 0 0;padding-top:12px;border-top:1px dashed rgba(30,58,50,.22);font-size:14.5px;line-height:1.55;color:rgba(30,58,50,.75);max-width:440px;}
 .jr-work b{display:block;margin-bottom:4px;font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#B07D0A;}
+.jr-work b em{font-style:normal;margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--ink);letter-spacing:.08em;}
 .jr-subs{display:block;margin-top:10px;font-size:13px;color:rgba(30,58,50,.6);}
 .jr-stage{position:sticky;top:140px;height:330px;border-radius:18px;background:var(--paper-alt);border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(21,42,36,.45);display:flex;flex-direction:column;overflow:hidden;}
 .journey:not(.jr-ready) .jr-stage{display:none;}
@@ -1012,6 +1019,10 @@ html,body{overflow-x:clip;}
 .clients .marquee-group img[src*="fitfinder"]{height:42px;}
 .clients .marquee-group img[src*="accuenergy"]{height:36px;}
 .clients .logo-word{font-size:26px;}
+/* real brand colours, softened until hover */
+.clients .marquee-group li{opacity:.72;filter:saturate(.8);transition:opacity .35s ease,filter .35s ease;}
+.clients .marquee-group li:hover{opacity:1;filter:none;}
+.clients .marquee-group img.lg-newell{filter:brightness(0);}
 @media (max-width:640px){
   .clients{padding:40px 20px 44px;}
   .clients-row{flex-direction:column;align-items:stretch;gap:14px;}
@@ -1133,32 +1144,32 @@ header.on-dark .nav-cta:hover{background:var(--paper);border-color:var(--paper);
   <div class="marquee">
     <div class="marquee-track">
       <ul class="marquee-group" aria-label="Brands I&rsquo;ve worked with">
-          <li><img src="images/logos/accuenergy.png" alt="Accuenergy logo" width="135" height="22" loading="lazy" decoding="async"></li>
-          <li><img src="images/logos/newell-outdoors.png" alt="Newell Outdoors logo" width="109" height="39" loading="lazy" decoding="async"></li>
-          <li><img src="images/logos/sisu-wellness.png" alt="SISU Wellness logo" width="38" height="47" loading="lazy" decoding="async"></li>
-          <li><img src="images/logos/proco-machinery.png" alt="Proco Machinery logo" width="112" height="38" loading="lazy" decoding="async"></li>
-          <li><img src="images/logos/yankee-lady.png" alt="Yankee Lady Yacht Charters logo" width="93" height="46" loading="lazy" decoding="async"></li>
-          <li><img src="images/logos/fitfinder.png" alt="FitFinder logo" width="40" height="30" loading="lazy" decoding="async"><span class="logo-word" aria-hidden="true">FitFinder</span></li>
-          <li aria-hidden="true"><img src="images/logos/accuenergy.png" alt="" width="135" height="22" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/newell-outdoors.png" alt="" width="109" height="39" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/sisu-wellness.png" alt="" width="38" height="47" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/proco-machinery.png" alt="" width="112" height="38" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/yankee-lady.png" alt="" width="93" height="46" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/fitfinder.png" alt="" width="40" height="30" loading="lazy" decoding="async"><span class="logo-word" aria-hidden="true">FitFinder</span></li>
+          <li><img src="images/accuenergy-logo.png" alt="Accuenergy logo" width="260" height="75" loading="lazy" decoding="async"></li>
+          <li><img src="images/newell-outdoors.avif" class="lg-newell" alt="Newell Outdoors logo" width="109" height="39" loading="lazy" decoding="async"></li>
+          <li><img src="images/logos/color/sisu-wellness.png" alt="SISU Wellness logo" width="104" height="128" loading="lazy" decoding="async"></li>
+          <li><img src="images/procomachinery-logo.svg" alt="Proco Machinery logo" width="231" height="77" loading="lazy" decoding="async"></li>
+          <li><img src="images/logos/color/yankee-lady.png" alt="Yankee Lady Yacht Charters logo" width="275" height="136" loading="lazy" decoding="async"></li>
+          <li><img src="images/fitfinder.svg" alt="FitFinder logo" width="40" height="30" loading="lazy" decoding="async"><span class="logo-word" aria-hidden="true">FitFinder</span></li>
+          <li aria-hidden="true"><img src="images/accuenergy-logo.png" alt="" width="260" height="75" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/newell-outdoors.avif" class="lg-newell" alt="" width="109" height="39" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/logos/color/sisu-wellness.png" alt="" width="104" height="128" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/procomachinery-logo.svg" alt="" width="231" height="77" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/logos/color/yankee-lady.png" alt="" width="275" height="136" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/fitfinder.svg" alt="" width="40" height="30" loading="lazy" decoding="async"><span class="logo-word" aria-hidden="true">FitFinder</span></li>
       </ul>
       <ul class="marquee-group" aria-hidden="true">
-          <li aria-hidden="true"><img src="images/logos/accuenergy.png" alt="" width="135" height="22" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/newell-outdoors.png" alt="" width="109" height="39" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/sisu-wellness.png" alt="" width="38" height="47" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/proco-machinery.png" alt="" width="112" height="38" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/yankee-lady.png" alt="" width="93" height="46" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/fitfinder.png" alt="" width="40" height="30" loading="lazy" decoding="async"><span class="logo-word" aria-hidden="true">FitFinder</span></li>
-          <li aria-hidden="true"><img src="images/logos/accuenergy.png" alt="" width="135" height="22" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/newell-outdoors.png" alt="" width="109" height="39" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/sisu-wellness.png" alt="" width="38" height="47" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/proco-machinery.png" alt="" width="112" height="38" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/yankee-lady.png" alt="" width="93" height="46" loading="lazy" decoding="async"></li>
-          <li aria-hidden="true"><img src="images/logos/fitfinder.png" alt="" width="40" height="30" loading="lazy" decoding="async"><span class="logo-word" aria-hidden="true">FitFinder</span></li>
+          <li aria-hidden="true"><img src="images/accuenergy-logo.png" alt="" width="260" height="75" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/newell-outdoors.avif" class="lg-newell" alt="" width="109" height="39" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/logos/color/sisu-wellness.png" alt="" width="104" height="128" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/procomachinery-logo.svg" alt="" width="231" height="77" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/logos/color/yankee-lady.png" alt="" width="275" height="136" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/fitfinder.svg" alt="" width="40" height="30" loading="lazy" decoding="async"><span class="logo-word" aria-hidden="true">FitFinder</span></li>
+          <li aria-hidden="true"><img src="images/accuenergy-logo.png" alt="" width="260" height="75" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/newell-outdoors.avif" class="lg-newell" alt="" width="109" height="39" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/logos/color/sisu-wellness.png" alt="" width="104" height="128" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/procomachinery-logo.svg" alt="" width="231" height="77" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/logos/color/yankee-lady.png" alt="" width="275" height="136" loading="lazy" decoding="async"></li>
+          <li aria-hidden="true"><img src="images/fitfinder.svg" alt="" width="40" height="30" loading="lazy" decoding="async"><span class="logo-word" aria-hidden="true">FitFinder</span></li>
       </ul>
     </div>
   </div>
@@ -1175,7 +1186,7 @@ header.on-dark .nav-cta:hover{background:var(--paper);border-color:var(--paper);
       <p>Then I build marketing strategies around the channels that connect you with the right audience, in the right place, at the right time.</p>
     </div>
 
-    <p class="jr-ask">Pick a buyer. Follow them across every channel. <i aria-hidden="true">&darr;</i></p>
+    <p class="jr-ask">Pick a buyer. Follow their journey across every channel. <i aria-hidden="true">&darr;</i></p>
     <div class="jr-pick" role="group" aria-label="Choose a buyer to follow">
       <button type="button" aria-pressed="true" data-k="pm"><span class="pk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20V10l5 3V10l5 3V6h3l1 3h3v11z"/><path d="M7 16h2M12 16h2M17 16h1" opacity=".7"/></svg></span><span class="pt"><small>B2B &middot; Manufacturing</small><b>The plant manager</b></span></button>
       <button type="button" aria-pressed="false" data-k="en"><span class="pk" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8" opacity=".6"/><path d="M12.8 11l-2.6 4h3.6l-2.6 4"/></svg></span><span class="pt"><small>B2B &middot; Energy tech</small><b>The facility manager</b></span></button>
@@ -1185,12 +1196,12 @@ header.on-dark .nav-cta:hover{background:var(--paper);border-color:var(--paper);
 
     <div class="jr">
       <ol class="jr-steps">
-        <li class="jr-step on"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>Google</h3><span class="jr-tag">SEO</span></div><p class="jr-copy">Orders are backing up on line 2. Before she pitches automation, she needs a ballpark, so she searches &ldquo;robotic palletizer cost&rdquo;.</p><p class="jr-work"><b>The work behind it</b><span>A pricing guide built around that exact question. It ranks first and answers the budget question before anything else.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>ChatGPT</h3><span class="jr-tag">AI search (GEO)</span></div><p class="jr-copy">She asks ChatGPT which palletizers handle mixed SKUs on two lines. Your company is the first one named.</p><p class="jr-work"><b>The work behind it</b><span>Product pages and FAQs written as plain answers that AI tools can quote, with the same product facts everywhere they appear.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>LinkedIn</h3><span class="jr-tag">Social media</span></div><p class="jr-copy">Her operations director shares your post about a four-day retrofit at a bottling plant. Now it&rsquo;s a team conversation.</p><p class="jr-work"><b>The work behind it</b><span>A customer case study turned into a LinkedIn post: before-and-after photos from the bottling plant, the four-day install, and a quote from their plant manager. Shared where plant and operations leaders read.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 2</span><div class="jr-hrow"><h3>Retargeting ad</h3><span class="jr-tag">Paid media</span></div><p class="jr-copy">A week after reading your pricing guide, your ad catches her on another site: &ldquo;What would a palletizer save your plant?&rdquo; She clicks, runs the ROI calculator, and has a payback number to take to finance.</p><p class="jr-work"><b>The work behind it</b><span>Everyone who read the pricing guide was added to a retargeting audience. A week later they see one ad, and it links straight to the calculator, not the homepage.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 2</span><div class="jr-hrow"><h3>Website</h3><span class="jr-tag">Copywriting</span></div><p class="jr-copy">Under her payback number, a link leads to a case study from a similar plant. She fills out a short form to download it for her team.</p><p class="jr-work"><b>The work behind it</b><span>An internal link from the calculator to the case study, with a short form to download it, so sales knows who is evaluating.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
-        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 3</span><div class="jr-hrow"><h3>Email</h3><span class="jr-tag">Email &amp; CRM</span></div><p class="jr-copy">Her team has questions about maintenance and training. A personalized email series answers them one by one, and she books a call with sales.</p><p class="jr-work"><b>The work behind it</b><span>Emails triggered by her case study download, each answering one question her team is likely to ask. When she books the call, sales already knows what she has read.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step on"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>Google Search</h3><span class="jr-tag">SEO</span></div><p class="jr-copy">Two people quit the palletizing station this month. Before she pitches automation, she needs a realistic number. She searches &ldquo;robotic palletizer cost&rdquo;.</p><p class="jr-work"><b>The work behind it <em>Awareness</em></b><span>A pricing guide with honest ranges and what drives them. It answers the first question every buyer asks.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>ChatGPT</h3><span class="jr-tag">AI search (GEO)</span></div><p class="jr-copy">The budget looks possible. Now she needs a system that fits her plant. She asks ChatGPT which palletizers handle 12 case sizes on two lines. Yours is one of three.</p><p class="jr-work"><b>The work behind it <em>Consideration</em></b><span>Specs stated plainly on your site and distributor listings. AI tools recommend what they can verify.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 1</span><div class="jr-hrow"><h3>LinkedIn</h3><span class="jr-tag">Social media</span></div><p class="jr-copy">Her operations director sends her your LinkedIn post: a coffee co-packer automated the same station. Now it&rsquo;s a team project.</p><p class="jr-work"><b>The work behind it <em>Consideration</em></b><span>A customer story in the customer&rsquo;s words, promoted to operations leaders. It reaches her director too.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 2</span><div class="jr-hrow"><h3>Retargeting ad</h3><span class="jr-tag">Paid media</span></div><p class="jr-copy">Her director asks about payback. Your ad asks the same question. She runs the ROI calculator and gets a number for finance.</p><p class="jr-work"><b>The work behind it <em>Evaluation</em></b><span>Retargeting pricing guide readers with one ad that opens the calculator, not the homepage.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 2</span><div class="jr-hrow"><h3>Website</h3><span class="jr-tag">Copywriting</span></div><p class="jr-copy">Finance will want proof. Under her result is the co-packer case study. She fills in a short form to download it.</p><p class="jr-work"><b>The work behind it <em>Conversion</em></b><span>The case study behind a short form. Her research becomes a lead for sales.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
+        <li class="jr-step"><span class="jr-ico" aria-hidden="true"></span><span class="jr-time">Week 3</span><div class="jr-hrow"><h3>Email</h3><span class="jr-tag">Email &amp; CRM</span></div><p class="jr-copy">Her safety lead asks about guarding. Her operators ask about training. Your emails answer both. She books a call with sales.</p><p class="jr-work"><b>The work behind it <em>Decision</em></b><span>Emails triggered by the download, one per question. Sales knows what she has read.</span></p><div class="jr-mini" aria-hidden="true"></div></li>
       </ol>
       <div aria-hidden="true">
         <div class="jr-stage"><div class="jr-bar"><b></b><b></b><b></b><span class="jr-url">google.com/search</span></div><div class="jr-screen"></div></div>
@@ -1290,6 +1301,7 @@ header.on-dark .nav-cta:hover{background:var(--paper);border-color:var(--paper);
 </footer>
 
 <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg class="btt-ring" viewBox="0 0 48 48" aria-hidden="true"><circle class="btt-track" cx="24" cy="24" r="22" pathLength="100"/><circle class="btt-prog" id="bttProg" cx="24" cy="24" r="22" pathLength="100"/></svg>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>
@@ -1382,6 +1394,9 @@ header.on-dark .nav-cta:hover{background:var(--paper);border-color:var(--paper);
     const toggleBackToTop = () => {
       if(window.scrollY > 480){ backToTop.classList.add('visible'); }
       else { backToTop.classList.remove('visible'); }
+      const prog = document.getElementById('bttProg');
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if(prog){ prog.style.strokeDashoffset = 100 - (max > 0 ? Math.min(1, window.scrollY / max) : 0) * 100; }
     };
     window.addEventListener('scroll', toggleBackToTop, { passive: true });
     toggleBackToTop();

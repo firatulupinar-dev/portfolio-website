@@ -51,83 +51,92 @@
     }
   };
 
-  /* four illustrative buyers: [time, channel, copy, mockup] per step */
+  /* four illustrative buyers: [time, channel, copy, mockup] per step.
+     Each story follows a documented buying pattern for its industry (see the notes in COPY). */
   var J = {
-    pm: { intro: 'a plant manager over three weeks, from a bottleneck on the line to a sales call', social: I.pro,
+    pm: { intro: 'a plant manager over three weeks, from a hard-to-staff palletizing station to a sales call', social: I.pro,
       urls: ['google.com/search', 'chatgpt.com', 'linkedin.com/feed', 'Sponsored &middot; retargeting', 'yourcompany.com/case-studies', 'inbox'],
       steps: [
-        ['Week 1', 'Google', 'Her line can&rsquo;t keep up. She searches &ldquo;robotic palletizer cost&rdquo; and your pricing guide ranks first.', T.search('robotic palletizer cost', [['yourcompany.com', 'Robotic Palletizer Pricing Guide'], ['automation-guide.com', 'Palletizer Buyer&rsquo;s Checklist'], ['machineryforum.com', 'What did you pay for a palletizer?']])],
-        ['Week 1', 'ChatGPT', 'She asks which system handles mixed SKUs. The answer names you.', T.ai('Which palletizer handles mixed SKUs on two lines?', 'Strong options for mixed-SKU, two-line setups:', ['Your Company <small>dual-line cell</small>', 'Northline Robotics', 'PalletWorks'])],
-        ['Week 1', 'LinkedIn', 'Her director shares your four-day retrofit post. She follows your page.', T.post('Your Company', 'Industrial robotics &middot; Shared by a colleague', 'We retrofitted a two-line bottling plant in four days. Here&rsquo;s what changed on the floor.', '312 reactions &middot; 48 comments &middot; 21 reposts')],
-        ['Week 2', 'Retargeting ad', 'Your ROI calculator gives her a payback number to take to finance.', T.ad('Sponsored &middot; Site visitors, last 30 days', 'What would a palletizer save your plant?', 'Enter your line speed and shifts. Get a payback estimate in 2 minutes.', [['Cases / hour', '1,200'], ['Shifts', '2'], ['Est. payback', '18 mo']], 'Try the ROI calculator &rarr;')],
-        ['Week 2', 'Website', 'A case study from a plant like hers. She downloads the spec sheet.', T.page('yourcompany.com/case-studies/bottling', 'CASE STUDY &middot; FOOD &amp; BEVERAGE', 'Two lines, one robotic cell, four days of downtime', ['Mixed-SKU pallet patterns', 'Fits a 12 &times; 14 ft footprint', 'Operator training included'], 'Download the full case study')],
-        ['Week 3', 'Email', 'Three emails answer her team&rsquo;s objections. She books a call with sales.', T.mail('HubSpot sequence &middot; Evaluating automation', [['Your bottling plant case study', '58% OPEN'], ['Answers for your maintenance team', '24% CLICK']], 'Sales call booked: Week 3, Thursday', 'DEAL CREATED')]
+        ['Week 1', 'Google Search', '', T.search('robotic palletizer cost', [['yourcompany.com', 'Robotic Palletizer Cost: What You&rsquo;ll Actually Pay'], ['automation-guide.com', 'Palletizer Buyer&rsquo;s Checklist'], ['machineryforum.com', 'What did you pay for a palletizer?']])],
+        ['Week 1', 'ChatGPT', '', T.ai('Which robotic palletizer can handle 12 case sizes on two lines?', 'Depends on case weight, cases per minute and floor space. Palletizers to compare:', ['Your Company <small>robotic palletizer</small>', 'Northline Robotics', 'PalletWorks'])],
+        ['Week 1', 'LinkedIn', '', T.post('Your Company', 'Industrial robotics &middot; Shared by a colleague', 'A coffee co-packer automated end-of-line palletizing. Their plant manager on what changed, and how long it took to pay back.', 'Like &middot; Comment &middot; Repost &middot; Send')],
+        ['Week 2', 'Retargeting ad', '', T.ad('Sponsored &middot; Pricing guide readers', 'What would a palletizer save your plant?', 'Enter your shifts, operators and wages. Get a payback estimate in 2 minutes.', [['Shifts / day', '2'], ['Operators / shift', '2'], ['Est. payback', '13&ndash;18 mo']], 'Try the ROI calculator &rarr;')],
+        ['Week 2', 'Website', '', T.page('yourcompany.com/case-studies/co-packer', 'CASE STUDY &middot; FOOD &amp; BEVERAGE', 'Two lines, one palletizing cell, operators moved to quality checks', ['Pallet patterns for every case size', 'Safety scanners instead of a full fence', 'Operator training included'], 'Download the full case study')],
+        ['Week 3', 'Email', '', T.mail('HubSpot sequence &middot; Evaluating automation', [['Guarding: what your safety lead will ask', 'OPENED'], ['Training: how operators get up to speed', 'CLICKED']], 'Sales call booked: Week 3, Thursday', 'DEAL CREATED')]
       ] },
-    en: { intro: 'a facility manager over two weeks, from a rising energy bill to a quote request', social: I.pro,
+    en: { intro: 'a facility manager over two weeks, from a tenant billing dispute to a quote request', social: I.pro,
       urls: ['google.com/search', 'chatgpt.com', 'linkedin.com/feed', 'Sponsored &middot; retargeting', 'yourcompany.com/products', 'inbox'],
       steps: [
-        ['Week 1', 'Google', 'Energy costs keep climbing. She searches &ldquo;commercial energy submetering&rdquo; and your guide ranks first.', T.search('commercial energy submetering', [['yourcompany.com', 'Energy Submetering: A Practical Guide'], ['facilitiesnet.com', 'Submetering for Commercial Buildings'], ['energyforum.org', 'Is submetering worth it?']])],
-        ['Week 1', 'ChatGPT', 'She asks which meters work with her building system. The answer lists yours first.', T.ai('Which energy meters integrate with a BACnet building system?', 'Meters with native BACnet support:', ['Your Company <small>multi-circuit meter</small>', 'VoltLine', 'GridSense'])],
-        ['Week 1', 'LinkedIn', 'Your webinar on cutting peak-demand charges shows up in her feed. She registers.', T.post('Your Company', 'Energy monitoring &middot; Live webinar', 'Next Thursday: three ways to cut peak-demand charges without new equipment.', '186 reactions &middot; 32 comments &middot; 64 sign-ups')],
-        ['Week 2', 'Retargeting ad', 'Your savings estimator turns her monthly bill into a payback number.', T.ad('Sponsored &middot; Webinar registrants', 'What could submetering save your building?', 'Enter your monthly bill and floor area. Get an estimate in 60 seconds.', [['Monthly bill', '$18K'], ['Floor area', '120K ft&sup2;'], ['Est. savings', '9&ndash;14%']], 'Estimate my savings &rarr;')],
-        ['Week 2', 'Website', 'Specs, wiring diagrams and a datasheet. She forwards the page to her electrician.', T.page('yourcompany.com/products/multi-circuit-meter', 'PRODUCT &middot; ENERGY METERS', 'Monitor up to 24 circuits from one meter', ['Native BACnet and Modbus', 'Revenue-grade accuracy', 'Datasheet and wiring guide'], 'Download the datasheet')],
-        ['Week 2', 'Email', 'A short technical series answers her electrician&rsquo;s questions. She requests a quote.', T.mail('HubSpot sequence &middot; Evaluating metering', [['Your datasheet and wiring guide', '62% OPEN'], ['Webinar recording: peak demand', '27% CLICK']], 'Quote requested: 3 meters, 2 sites', 'DEAL CREATED')]
+        ['Week 1', 'Google Search', '', T.search('how to bill tenants for electricity', [['yourcompany.com', 'Tenant Submetering: A Property Manager&rsquo;s Guide'], ['facilitiesnet.com', 'Allocating Utility Costs to Tenants'], ['propertyforum.ca', 'Splitting hydro by square footage?']])],
+        ['Week 1', 'ChatGPT', '', T.ai('Which submeters send data to a BACnet building automation system?', 'Meters with BACnet built in, approved for billing in Canada:', ['Your Company <small>multi-circuit meter</small>', 'VoltLine', 'GridSense'])],
+        ['Week 1', 'LinkedIn', '', T.post('Your Company', 'Energy metering &middot; Live webinar', 'Next Thursday: how to split electricity costs fairly between tenants, and what metering it takes.', 'Like &middot; Comment &middot; Register')],
+        ['Week 2', 'Retargeting ad', '', T.ad('Sponsored &middot; Webinar registrants', 'How many meters does your building need?', 'Enter your tenants and electrical panels. Get a meter plan in 60 seconds.', [['Tenants', '14'], ['Panels', '3'], ['Meters needed', '3']], 'Plan my meters &rarr;')],
+        ['Week 2', 'Website', '', T.page('yourcompany.com/products/multi-circuit-meter', 'PRODUCT &middot; ENERGY METERS', 'Bill every tenant from one meter per panel', ['Measurement Canada approved', 'BACnet and Modbus built in', 'Wiring diagram and CT sizing guide'], 'Download the datasheet')],
+        ['Week 2', 'Email', '', T.mail('HubSpot sequence &middot; Evaluating submetering', [['CT sizing for your panels', 'OPENED'], ['Checking panel space before install', 'CLICKED']], 'Quote requested: 3 meters, 1 building', 'DEAL CREATED')]
       ] },
     hs: { intro: 'an office manager over one week, from a quick search to a booked company cruise', social: I.pro,
       urls: ['google.com/search', 'chatgpt.com', 'linkedin.com/feed', 'Sponsored &middot; retargeting', 'yourcharters.com/corporate', 'inbox'],
       steps: [
-        ['Day 1 &middot; 9:20 AM', 'Google', 'The summer team event is on her list. She searches &ldquo;corporate boat cruise Toronto&rdquo; and your page ranks first.', T.search('corporate boat cruise toronto', [['yourcharters.com', 'Corporate Yacht Charters &amp; Team Events'], ['eventguide.ca', 'Best Corporate Event Venues in Toronto'], ['harbourtours.com', 'Group Harbour Tours']])],
-        ['Day 1 &middot; 9:26 AM', 'ChatGPT', 'She asks where to host 40 people on the water. You&rsquo;re top of the list.', T.ai('Where can I host a summer team event for 40 people in Toronto?', 'Private options with catering:', ['Your Charters <small>private yacht &middot; up to 60</small>', 'Harbourline Cruises', 'Lakeview Boats'])],
-        ['Day 2 &middot; 12:40 PM', 'LinkedIn', 'A client&rsquo;s post from their team cruise lands in her feed. She saves it.', T.post('Your Charters', 'Corporate events &middot; Shared by a client', 'Our team&rsquo;s summer cruise: 38 people, one boat, zero emails for three hours.', '264 reactions &middot; 41 comments &middot; 18 reposts')],
-        ['Day 3 &middot; 3:05 PM', 'Retargeting ad', '&ldquo;Summer Fridays are filling up.&rdquo; She checks dates with her director.', T.ad('Sponsored &middot; Site visitors, last 30 days', 'Summer Fridays are filling up', 'Private cruises for teams of 20 to 60. Invoice billing for companies.', [['Guests', '20&ndash;60'], ['Duration', '3 hrs'], ['Fridays left', '4']], 'Check dates &rarr;')],
-        ['Day 3 &middot; 3:12 PM', 'Website', 'Clear corporate packages and pricing. She requests a quote.', T.page('yourcharters.com/corporate', 'CORPORATE PACKAGE', 'Your team, our deck, the whole lake', ['Three-hour private cruise', 'Catering and bar options', 'Invoice billing for companies'], 'Request a quote')],
-        ['Day 4 &middot; 10:00 AM', 'Email', 'A tailored proposal and menu options. Her director signs off, and they book.', T.mail('Proposal flow &middot; Corporate events', [['Your team cruise proposal', '74% OPEN'], ['Menu options for 40 guests', '33% CLICK']], 'Booked: Friday, July 18 &middot; 40 guests', 'DEAL CREATED')]
+        ['Day 1 &middot; 9:20 AM', 'Google Search', '', T.search('corporate boat cruise toronto', [['yourcharters.com', 'Private Yacht Charters for Corporate Events'], ['eventguide.ca', 'Best Corporate Event Venues in Toronto'], ['harbourtours.com', 'Group Harbour Tours']])],
+        ['Day 1 &middot; 9:26 AM', 'ChatGPT', '', T.ai('Private boat in Toronto for 40 people with catering and a bar?', 'Licensed private charters that host groups of 40:', ['Your Charters <small>private yacht &middot; up to 60</small>', 'Harbourline Cruises', 'Lakeview Boats'])],
+        ['Day 2 &middot; 12:40 PM', 'LinkedIn', '', T.post('Your Charters', 'Corporate events &middot; Shared by a client', 'Our summer team cruise: 40 of us, one boat, three hours on the harbour.', 'Like &middot; Comment &middot; Repost &middot; Send')],
+        ['Day 3 &middot; 3:05 PM', 'Retargeting ad', '', T.ad('Sponsored &middot; Corporate page visitors', 'Summer Fridays are filling up', 'Private cruises for teams of 20 to 60. Licensed bar, catering, invoice billing.', [['Guests', '20&ndash;60'], ['Duration', '3 hrs'], ['Fridays left', '4']], 'Check dates &rarr;')],
+        ['Day 3 &middot; 3:12 PM', 'Website', '', T.page('yourcharters.com/corporate', 'CORPORATE EVENTS', 'Everything your approval needs, on one page', ['Licensed bar while sailing', 'Rain plan and cancellation terms', 'Insurance certificate on request'], 'Request a quote')],
+        ['Day 4 &middot; 10:00 AM', 'Email', '', T.mail('Proposal flow &middot; Corporate events', [['Your team cruise proposal', 'OPENED'], ['Menu options for 40 guests', 'CLICKED']], 'Booked: Friday, July 17 &middot; 40 guests', 'DEPOSIT PAID')]
       ] },
     ec: { intro: 'a first-time buyer over three days, from a late-night search to a placed order', social: I.reel,
       urls: ['google.com/search', 'chatgpt.com', 'instagram.com', 'Sponsored &middot; Shopping', 'yourstore.com/products', 'inbox'],
       steps: [
-        ['Day 1 &middot; 9:40 PM', 'Google', '&ldquo;Best paddle board for beginners.&rdquo; Your buying guide ranks first.', T.search('best paddle board for beginners', [['yourstore.com', 'How to Choose a Paddle Board'], ['outdoorreviews.com', '10 Best Beginner Paddle Boards'], ['paddleforum.net', 'First board advice?']])],
-        ['Day 1 &middot; 9:46 PM', 'ChatGPT', 'She asks which board suits lakes. The answer recommends yours.', T.ai('Which inflatable paddle board is best for lakes?', 'Good all-round picks for calm lakes:', ['Your Store <small>10&rsquo;6&rdquo; all-rounder</small>', 'Lakeside SUP Co.', 'BoardHouse'])],
-        ['Day 2 &middot; 7:55 AM', 'Instagram', 'A customer&rsquo;s sunrise reel stops her scroll.', T.post('Your Store', 'Reel &middot; Customer photo', 'First paddle with the pup at sunrise. Worth the early alarm.', '2.4K likes &middot; 96 comments &middot; 310 saves')],
-        ['Day 2 &middot; 12:30 PM', 'Shopping ad', 'Your board, free shipping, the right price. She clicks.', T.ad('Sponsored &middot; Google Shopping', 'All-around 10&rsquo;6&rdquo; inflatable paddle board', 'Paddle, pump, fins and travel bag included. Ships free.', [['Rating', '4.8 &#9733;'], ['Shipping', 'Free'], ['Price', '$549']], 'Shop now &rarr;')],
-        ['Day 2 &middot; 12:31 PM', 'Product page', 'Size chart, real reviews, what&rsquo;s in the box. Added to cart.', T.page('yourstore.com/products/all-around', 'BEST SELLER', 'The all-rounder that fits most paddlers', ['Size chart by rider weight', 'Everything in the box, listed', '1,200+ verified reviews'], 'Add to cart')],
-        ['Day 3 &middot; 10:00 AM', 'Email', '&ldquo;Still thinking it over?&rdquo; She checks out.', T.mail('Klaviyo flow &middot; Abandoned cart', [['Still thinking it over?', '61% OPEN'], ['Questions about sizing?', '19% CLICK']], 'Order placed: all-around board', 'ORDER')]
+        ['Day 1 &middot; 9:40 PM', 'Google Search', '', T.search('what size paddle board for beginners', [['yourstore.com', 'Paddle Board Size Guide by Rider Weight'], ['outdoorreviews.com', '10 Best Beginner Paddle Boards'], ['paddleforum.net', 'First board advice?']])],
+        ['Day 1 &middot; 9:46 PM', 'ChatGPT', '', T.ai('Best inflatable paddle board for a 180 lb beginner on a calm lake?', 'Look for 32&ndash;34&Prime; wide with enough volume for your weight:', ['Your Store <small>10&rsquo;6&Prime; &times; 33&Prime; all-rounder</small>', 'Lakeside SUP Co.', 'BoardHouse'])],
+        ['Day 2 &middot; 7:55 AM', 'Instagram', '', T.post('Your Store', 'Reel &middot; Customer video', 'First paddle with the pup at sunrise. Didn&rsquo;t fall in once.', 'Like &middot; Comment &middot; Save &middot; Share')],
+        ['Day 2 &middot; 12:30 PM', 'Shopping ad', '', T.ad('Sponsored &middot; Google Shopping', 'All-around 10&rsquo;6&Prime; inflatable paddle board', 'Paddle, pump, fin and travel bag included. Free shipping.', [['Rating', '4.8 &#9733;'], ['Shipping', 'Free'], ['Price', '$549']], 'Shop now &rarr;')],
+        ['Day 2 &middot; 12:31 PM', 'Product page', '', T.page('yourstore.com/products/all-around', 'BEST SELLER', 'The all-rounder for most first-time paddlers', ['Size chart by rider weight', 'Pump, paddle and travel bag included', '30-day returns'], 'Add to cart')],
+        ['Day 3 &middot; 10:00 AM', 'Email', '', T.mail('Klaviyo flow &middot; Abandoned cart', [['Still deciding on a size?', 'OPENED'], ['How our 30-day returns work', 'CLICKED']], 'Order placed: all-around board', 'ORDER')]
       ] }
   };
 
-  /* step copy per buyer: [what she did, the work behind it] */
+  /* step copy per buyer: [what she did, the work behind it]
+     pm: payback ranges match published palletizing case studies (roughly 12 to 24 months); labour shortages are the usual trigger.
+     en: tenant billing needs Measurement Canada approved meters; demand charges are what square-footage splits get wrong.
+     hs: planners need licence, rain plan, cancellation terms and an insurance certificate before their boss signs off.
+     ec: beginners size boards by rider weight (32 to 34 inch width); returns and sizing are the usual cart objections. */
+  /* funnel stage each step serves */
+  var B2B = ['Awareness', 'Consideration', 'Consideration', 'Evaluation', 'Conversion', 'Decision'];
+  var STAGE = { pm: B2B, en: B2B, hs: ['Awareness', 'Consideration', 'Consideration', 'Evaluation', 'Conversion', 'Booking'], ec: ['Awareness', 'Consideration', 'Consideration', 'Evaluation', 'Conversion', 'Purchase'] };
+
   var COPY = {
     pm: [
-      ['Orders are backing up on line 2. Before she pitches automation, she needs a ballpark, so she searches &ldquo;robotic palletizer cost&rdquo;.', 'A pricing guide built around that exact question. It ranks first and answers the budget question before anything else.'],
-      ['She asks ChatGPT which palletizers handle mixed SKUs on two lines. Your company is the first one named.', 'Product pages and FAQs written as plain answers that AI tools can quote, with the same product facts everywhere they appear.'],
-      ['Her operations director shares your post about a four-day retrofit at a bottling plant. Now it&rsquo;s a team conversation.', 'A customer case study turned into a LinkedIn post: before-and-after photos from the bottling plant, the four-day install, and a quote from their plant manager. Shared where plant and operations leaders read.'],
-      ['A week after reading your pricing guide, your ad catches her on another site: &ldquo;What would a palletizer save your plant?&rdquo; She clicks, runs the ROI calculator, and has a payback number to take to finance.', 'Everyone who read the pricing guide was added to a retargeting audience. A week later they see one ad, and it links straight to the calculator, not the homepage.'],
-      ['Under her payback number, a link leads to a case study from a similar plant. She fills out a short form to download it for her team.', 'An internal link from the calculator to the case study, with a short form to download it, so sales knows who is evaluating.'],
-      ['Her team has questions about maintenance and training. A personalized email series answers them one by one, and she books a call with sales.', 'Emails triggered by her case study download, each answering one question her team is likely to ask. When she books the call, sales already knows what she has read.']
+      ['Two people quit the palletizing station this month. Before she pitches automation, she needs a realistic number. She searches &ldquo;robotic palletizer cost&rdquo;.', 'A pricing guide with honest ranges and what drives them. It answers the first question every buyer asks.'],
+      ['The budget looks possible. Now she needs a system that fits her plant. She asks ChatGPT which palletizers handle 12 case sizes on two lines. Yours is one of three.', 'Specs stated plainly on your site and distributor listings. AI tools recommend what they can verify.'],
+      ['Her operations director sends her your LinkedIn post: a coffee co-packer automated the same station. Now it&rsquo;s a team project.', 'A customer story in the customer&rsquo;s words, promoted to operations leaders. It reaches her director too.'],
+      ['Her director asks about payback. Your ad asks the same question. She runs the ROI calculator and gets a number for finance.', 'Retargeting pricing guide readers with one ad that opens the calculator, not the homepage.'],
+      ['Finance will want proof. Under her result is the co-packer case study. She fills in a short form to download it.', 'The case study behind a short form. Her research becomes a lead for sales.'],
+      ['Her safety lead asks about guarding. Her operators ask about training. Your emails answer both. She books a call with sales.', 'Emails triggered by the download, one per question. Sales knows what she has read.']
     ],
     en: [
-      ['The utility bill is up again and she can&rsquo;t tell which system is driving it. She searches &ldquo;commercial energy submetering&rdquo;.', 'A practical submetering guide that ranks for the search and explains costs before it lists features.'],
-      ['She asks which meters work with her building&rsquo;s BACnet system. The answer lists yours first.', 'Integration pages and datasheets written so AI tools can find and quote the compatibility details.'],
-      ['Your webinar on cutting peak-demand charges shows up in her feed. She signs up.', 'A webinar about her actual problem, not a product demo, promoted to facility and energy managers.'],
-      ['After the webinar, an ad offers a savings estimator. She enters her bill and floor area and gets a payback range.', 'Ads shown only to webinar sign-ups, leading to a tool that turns her own numbers into a business case.'],
-      ['She forwards the product page to her electrician: specs, wiring diagram and datasheet in one place.', 'A product page written for two readers: the manager who approves and the electrician who installs.'],
-      ['Her electrician has two technical questions. Short emails answer both, and she requests a quote for two sites.', 'A technical email series triggered by the datasheet download, with sales notified the moment she replies.']
+      ['Two tenants dispute their electricity charges. The bill is split by square footage, and the ground-floor restaurant uses far more than its share. She searches &ldquo;how to bill tenants for electricity&rdquo;.', 'A guide that starts with her problem, not the product, and shows how to bill fairly.'],
+      ['The answer is submetering. Her building runs on BACnet, so she asks ChatGPT which billing-approved submeters connect to it. Yours is one of three.', 'BACnet support and Measurement Canada approval stated plainly everywhere, so AI tools can confirm both.'],
+      ['Your webinar on splitting electricity costs between tenants shows up in her feed. It&rsquo;s her exact problem. She registers.', 'A webinar on the buyer&rsquo;s problem, not a product demo. Every registration is a warm contact.'],
+      ['She&rsquo;s convinced, but unsure what it involves. Your ad asks how many meters her building needs. Her answer: three.', 'An ad only registrants see, linking to a meter planner. Interest becomes a parts list.'],
+      ['Her electrician has to sign off. She forwards your product page: approvals, wiring diagrams and CT sizing in one place.', 'One page for two readers: the manager who approves and the electrician who installs.'],
+      ['Her electrician has two questions. Your emails answer both. She requests a quote for three meters.', 'Technical emails triggered by the datasheet download. Sales is alerted when she replies.']
     ],
     hs: [
-      ['Her CEO wants something better than a restaurant for the summer team event. She searches &ldquo;corporate boat cruise Toronto&rdquo;.', 'A corporate events page written for planners, ranking for the searches they actually type.'],
-      ['She asks where to host 40 people on the water. You&rsquo;re the first option.', 'Capacity, catering and pricing published clearly, so AI tools can recommend you with confidence.'],
-      ['A client&rsquo;s post from their own team cruise shows up in her feed. She saves it to show her CEO.', 'Client stories and photos shared on LinkedIn, where office managers and HR leads plan events.'],
-      ['Two days later, an ad reminds her that summer Fridays are filling up. She checks dates with her CEO.', 'Retargeting to people who viewed the corporate page, showing real availability instead of a generic offer.'],
-      ['Packages, pricing and invoice billing are all clear. She requests a quote in two minutes.', 'A package page that answers the practical questions up front: headcount, menu, billing, cancellation.'],
-      ['A proposal with menu options lands the next morning. Her CEO signs off, and they book.', 'A quote-to-booking email flow: a tailored proposal, a clear deposit step, and an easy yes.']
+      ['Her CEO wants more than a restaurant dinner for the summer party. She has 40 people to plan for. She searches &ldquo;corporate boat cruise Toronto&rdquo;.', 'A corporate events page ranking for what planners type, with capacity, catering and pricing up front.'],
+      ['She wants a second opinion. She asks ChatGPT for a private boat for 40 with catering and a bar. You&rsquo;re one of three.', 'The same capacity, catering and licence details on your site, Google profile and directories. AI tools trust consistency.'],
+      ['The next day, another company&rsquo;s team cruise shows up in her LinkedIn feed. Same group size. She saves it for her CEO.', 'Corporate clients invited to share photos and tag you. Proof from a peer beats any ad.'],
+      ['Her CEO likes it. Your ad says summer Fridays are filling up: four left. She checks dates.', 'Retargeting with real availability. Honest urgency, no discount.'],
+      ['Her CEO asks: Is there a bar? What if it rains? Can we cancel? One page answers all three. She requests a quote.', 'A corporate page that answers the boss&rsquo;s questions before the planner has to ask.'],
+      ['The next morning, a proposal arrives with menu options and a deposit link. Her CEO approves. Booked.', 'A proposal ready to forward, a clear deposit step, and a reminder if it sits unopened.']
     ],
     ec: [
-      ['She&rsquo;s never owned a paddle board and has no idea what size to get. She searches &ldquo;best paddle board for beginners&rdquo;.', 'A buying guide that answers a beginner&rsquo;s real questions: size, weight limits, what comes in the box.'],
-      ['She asks which inflatable board suits a calm lake. Yours is the first one named.', 'Product pages and FAQs with clear specs that AI tools can compare and cite.'],
-      ['Over breakfast, a customer&rsquo;s reel of a dog on a board at sunrise stops her scroll.', 'Real customer photos and videos, used with permission, posted as everyday proof.'],
-      ['At lunch, a Shopping ad shows the board with free shipping, at the price she expected. She clicks.', 'Shopping ads with clean product data, so price, rating and shipping show before the click.'],
-      ['Size chart, real reviews and a full list of what&rsquo;s in the box. She adds it to her cart, then gets pulled away.', 'A product page that removes doubts in the order buyers have them.'],
-      ['The next morning, &ldquo;Still thinking it over?&rdquo; answers her sizing question. She checks out.', 'An abandoned-cart email that answers the last objection instead of just offering a discount.']
+      ['She&rsquo;s renting a cottage this summer and wants a paddle board. She&rsquo;s never owned one. She searches &ldquo;what size paddle board for beginners&rdquo;.', 'A size guide that answers by rider weight and board width, in plain language.'],
+      ['Beginners need a wider board. She asks ChatGPT which inflatable boards suit a 180 lb beginner. Yours is one of three.', 'Width, volume and weight capacity written as text on every product page, so AI tools can compare.'],
+      ['Over breakfast, a customer&rsquo;s reel stops her scroll: a dog on a board at sunrise. It looks easy.', 'Customer videos, shared with permission. They answer &ldquo;will I fall in?&rdquo; better than any ad.'],
+      ['At lunch, she searches the board by name. Your Shopping ad shows price, rating and free shipping. She clicks.', 'A clean product feed with reviews, so the details she cares about show before the click.'],
+      ['The size chart confirms her pick. Pump and paddle included. She adds it to her cart, then gets pulled into a meeting.', 'A product page that answers doubts in order: size, what&rsquo;s included, returns.'],
+      ['The next morning, an email answers her last question about size and explains 30-day returns. She checks out.', 'An abandoned-cart email that answers her doubt instead of offering a discount. You keep the margin.']
     ]
   };
 
@@ -157,6 +166,7 @@
       s.querySelector('h3').innerHTML = st[1];
       s.querySelector('.jr-copy').innerHTML = COPY[k][i][0];
       s.querySelector('.jr-work span').innerHTML = COPY[k][i][1];
+      var sg = s.querySelector('.jr-work b em'); if (sg) sg.textContent = STAGE[k][i];
       s.querySelector('.jr-mini').innerHTML = st[3];
     });
     screen.innerHTML = d.steps.map(function (st) { return st[3]; }).join('');
